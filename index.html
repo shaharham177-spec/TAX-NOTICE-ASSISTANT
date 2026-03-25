@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notice Replying Assistance</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Income Tax Workspace</p>
+        <h1>Notice Replying Assistance</h1>
+        <p class="lede">
+          Build an income tax notice response with case intake, issue analysis, document planning,
+          and a formal draft reply in one guided workspace.
+        </p>
+        <div class="hero-badges">
+          <span>Notice intake</span>
+          <span>Issue-wise reasoning</span>
+          <span>Reply-ready draft</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <p class="hero-card-label">Built for practical notice work</p>
+        <ul>
+          <li>Capture dates, queries, and the taxpayer stand clearly</li>
+          <li>See response strategy and document risk before filing</li>
+          <li>Generate a cleaner, more professional reply draft</li>
+        </ul>
+      </div>
+    </section>
+
+    <main class="layout">
+      <section class="panel form-panel">
+        <div class="panel-heading">
+          <h2>Notice Details</h2>
+          <p>Fill in the notice facts, response position, and document status. The assistant will build a reply workspace you can use immediately.</p>
+        </div>
+
+        <form id="notice-form">
+          <div class="section-block">
+            <div class="section-head">
+              <p class="section-kicker">Step 1</p>
+              <h3>Case Identity</h3>
+            </div>
+
+            <div class="field-grid">
+              <label>
+                <span>Taxpayer Name</span>
+                <input type="text" id="taxpayerName" placeholder="Enter assessee name">
+              </label>
+              <label>
+                <span>PAN / ID</span>
+                <input type="text" id="pan" placeholder="ABCDE1234F">
+              </label>
+              <label>
+                <span>Assessment Year</span>
+                <input type="text" id="assessmentYear" placeholder="2025-26">
+              </label>
+              <label>
+                <span>Notice Section</span>
+                <input type="text" id="noticeSection" placeholder="e.g. 143(2), 148, 139(9)">
+              </label>
+              <label>
+                <span>Notice Date</span>
+                <input type="date" id="noticeDate">
+              </label>
+              <label>
+                <span>Reply Due Date</span>
+                <input type="date" id="replyDueDate">
+              </label>
+              <label>
+                <span>Issue Category</span>
+                <select id="issueCategory">
+                  <option value="return-defect">Return Defect / Filing Mismatch</option>
+                  <option value="tds-mismatch">TDS / AIS / 26AS Mismatch</option>
+                  <option value="capital-gains">Capital Gains Query</option>
+                  <option value="house-property">House Property Query</option>
+                  <option value="business-income">Business / Profession Query</option>
+                  <option value="deduction-claim">Deduction Claim Query</option>
+                  <option value="cash-deposit">Cash Deposit / Unexplained Credit</option>
+                  <option value="loss-setoff">Loss Set-off / Carry Forward</option>
+                  <option value="residential-status">Residential Status / Scope of Income</option>
+                  <option value="other">Other</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-head">
+              <p class="section-kicker">Step 2</p>
+              <h3>Notice Understanding</h3>
+            </div>
+
+            <label>
+              <span>Notice Summary</span>
+              <textarea id="noticeSummary" rows="4" placeholder="Summarize what the department has asked or alleged."></textarea>
+            </label>
+
+            <label>
+              <span>Specific Questions / Additions Proposed</span>
+              <textarea id="departmentQuestions" rows="4" placeholder="List the exact queries, mismatches, or proposed additions mentioned in the notice."></textarea>
+            </label>
+          </div>
+
+          <div class="section-block">
+            <div class="section-head">
+              <p class="section-kicker">Step 3</p>
+              <h3>Taxpayer Position</h3>
+            </div>
+
+            <label>
+              <span>Taxpayer Facts / Explanation</span>
+              <textarea id="facts" rows="5" placeholder="State the actual facts, timeline, transactions, and relevant background."></textarea>
+            </label>
+
+            <label>
+              <span>Legal / Factual Stand to be Taken</span>
+              <textarea id="position" rows="4" placeholder="State the main stand: reconciliation accepted, claim valid, source explained, income not taxable, clerical defect corrected, etc."></textarea>
+            </label>
+
+            <div class="field-grid">
+              <label>
+                <span>Response Strength</span>
+                <select id="responseStrength">
+                  <option value="strong">Strongly supported</option>
+                  <option value="moderate">Moderately supported</option>
+                  <option value="weak">Needs more evidence</option>
+                </select>
+              </label>
+              <label>
+                <span>Hearing / Submission Mode</span>
+                <select id="submissionMode">
+                  <option value="portal">Online portal submission</option>
+                  <option value="hearing">Personal hearing likely</option>
+                  <option value="both">Portal submission plus hearing readiness</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              <span>Supporting Documents Available</span>
+              <textarea id="documents" rows="4" placeholder="Bank statements, Form 16, sale deed, ledger, rent agreement, computation, etc."></textarea>
+            </label>
+
+            <label>
+              <span>Missing Documents / Follow-up Needed</span>
+              <textarea id="missingDocuments" rows="3" placeholder="Mention any missing proofs, pending confirmations, deductor correction, valuation report, ledger clean-up, or other gaps."></textarea>
+            </label>
+
+            <label>
+              <span>Relief / Outcome Requested</span>
+              <textarea id="relief" rows="3" placeholder="Mention the relief sought, such as deletion of addition, acceptance of claim, or allowance of correction."></textarea>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="primary-btn">Generate Reply Assistance</button>
+            <button type="button" id="fillDemo" class="secondary-btn">Load Demo</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel output-panel">
+        <div class="panel-heading">
+          <h2>Reply Workspace</h2>
+          <p>This output is a working draft aid. Review facts, legal position, and section references before any submission.</p>
+        </div>
+
+        <div class="insight-strip">
+          <div>
+            <span class="strip-label">Issue Focus</span>
+            <strong id="issueFocus">Select an issue category</strong>
+          </div>
+          <div>
+            <span class="strip-label">Suggested Tone</span>
+            <strong id="suggestedTone">Professional and factual</strong>
+          </div>
+        </div>
+
+        <div class="status-grid">
+          <article class="status-card">
+            <span class="status-label">Readiness</span>
+            <strong id="readinessLevel">Waiting for case details</strong>
+            <p id="readinessNote">Add notice facts to assess how filing-ready the case is.</p>
+          </article>
+          <article class="status-card">
+            <span class="status-label">Submission Plan</span>
+            <strong id="submissionPlan">Portal-friendly response</strong>
+            <p id="submissionPlanNote">The workflow recommendation will appear here.</p>
+          </article>
+        </div>
+
+        <div class="guidance-card">
+          <h3>Issue-Specific Guidance</h3>
+          <p id="issueGuidance">Guidance will appear here after you select a category.</p>
+          <p class="reference-title">Related Study Material</p>
+          <ul id="referenceList" class="reference-list"></ul>
+        </div>
+
+        <div class="dual-card-grid">
+          <div class="analysis-card">
+            <h3>Response Strategy</h3>
+            <ul id="responseStrategy"></ul>
+          </div>
+          <div class="analysis-card">
+            <h3>Risk Watch</h3>
+            <ul id="riskWatch"></ul>
+          </div>
+        </div>
+
+        <label class="output-label" for="replySummary">Case Summary</label>
+        <textarea id="replySummary" rows="7" placeholder="A concise response summary will appear here."></textarea>
+
+        <label class="output-label" for="replyDraft">Generated Reply</label>
+        <textarea id="replyDraft" rows="18" placeholder="Your generated draft reply will appear here."></textarea>
+
+        <div class="checklist-card">
+          <h3>Submission Checklist</h3>
+          <ul id="submissionChecklist"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
